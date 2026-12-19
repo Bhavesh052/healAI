@@ -189,6 +189,7 @@ app/
     health/route.ts      GET  /api/health
     respond/route.ts     POST /api/respond (validate → rate limit → crisis → demo/live)
 components/
+  brand/BrandMark.tsx    HealAI logo mark ("Echo" orb + two arcs) used in every lockup
   VoiceOrb.tsx           canvas voice orb (CSS pixels, DPR-aware, reduced-motion aware)
   CrisisResources.tsx    single source of crisis-contact UI
   Icons.tsx
@@ -214,6 +215,8 @@ public/fonts/            self-hosted Figtree + Public Sans (SIL OFL)
 **Stack:** Next.js 16 (App Router, Route Handlers) · React 19 · TypeScript · hand-written CSS (no Tailwind, no UI kit) · self-hosted fonts. Tests use Node's built-in test runner via `tsx`.
 
 **Design:** the landing page follows the *steps* direction (Figtree, giant two-line headline) and the session room follows the *spotlight* direction (Public Sans, dark room with a single coral orb). The palette is mineral green paper, deep pine ink and a persimmon accent. Motion respects `prefers-reduced-motion`; layouts were checked down to 320 px including 200% text reflow.
+
+**Brand:** the logo mark is "Echo" — a warm persimmon orb (the voice) sending two soft arcs outward (being heard), with the outer arc lighter so it fades like an echo into the room. The arcs inherit `currentColor`, so the same mark works on paper (landing header/footer) and on the dark room (session lobby, in-call header, ended summary), and it matches the favicon in `app/icon.svg`. The wordmark is always Figtree bold with a persimmon full stop: **HealAI.**
 
 ---
 

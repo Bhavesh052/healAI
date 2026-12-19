@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import BrandMark from "@/components/brand/BrandMark";
 import { CloseIcon, MenuIcon } from "@/components/Icons";
 
 const NAV_LINKS = [
@@ -34,7 +35,10 @@ export default function SiteHeader() {
     <header className="siteHeader">
       <div className="shell headerBar">
         <Link href="/" className="wordmark" aria-label="HealAI home">
-          HealAI<span className="wordmarkDot" aria-hidden="true">.</span>
+          <BrandMark className="wordmarkMark" />
+          <span className="wordmarkText">
+            HealAI<span className="wordmarkDot" aria-hidden="true">.</span>
+          </span>
         </Link>
 
         <nav className="desktopNav" aria-label="Primary">
