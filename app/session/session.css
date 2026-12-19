@@ -1,0 +1,854 @@
+/* ------------------------------------------------------------------ */
+/*  Session shell (spotlight direction, Public Sans)                 */
+/* ------------------------------------------------------------------ */
+
+.sessionRoot {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100svh;
+  background: var(--room);
+  color: var(--on-room);
+  font-family: var(--font-room);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.sessionRoot :focus-visible {
+  outline-color: #f4f7f2;
+}
+
+.sessionShell {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-inline-size: 80rem;
+  padding-block: clamp(1.5rem, 4vw, 3rem);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Lobby                                                            */
+/* ------------------------------------------------------------------ */
+
+.ts-spotlight {
+  display: grid;
+  grid-template-columns: minmax(0, 5.2fr) minmax(17rem, 3.4fr);
+  grid-template-areas:
+    "title scope"
+    "work detail"
+    "actions detail";
+  align-items: start;
+  gap: clamp(1.15rem, 2.4vw, 1.9rem) clamp(1.5rem, 4vw, 3.75rem);
+  inline-size: 100%;
+  max-inline-size: 70rem;
+  margin-inline: auto;
+}
+
+.ts-spotlight .title {
+  grid-area: title;
+  margin: 0;
+  color: #f4f7f2;
+  font-family: var(--font-room);
+  font-size: clamp(2.1rem, 1.3rem + 2.7vw, 3.6rem);
+  font-weight: 630;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.scope {
+  grid-area: scope;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.45rem;
+  min-inline-size: 0;
+  text-align: right;
+}
+
+.scopeDetail {
+  max-inline-size: 30ch;
+  color: var(--on-room-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  color: #f4f7f2;
+  font-size: 0.95rem;
+  font-weight: 550;
+  text-decoration: underline;
+  text-decoration-color: rgba(244, 247, 242, 0.38);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.26em;
+  transition: text-decoration-color 160ms ease;
+}
+
+.backLink:hover {
+  text-decoration-color: #f4f7f2;
+}
+
+.modeChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-inline-size: 100%;
+  min-height: 2rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(244, 247, 242, 0.085);
+  color: #eef3ec;
+  font-size: 0.86rem;
+  font-weight: 550;
+  line-height: 1.3;
+}
+
+.modeChipDot {
+  flex: none;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: 50%;
+  background: #93a39d;
+}
+
+.modeChip[data-tone="live"] .modeChipDot {
+  background: #6fd3a3;
+}
+
+.modeChip[data-tone="demo"] .modeChipDot {
+  background: var(--accent);
+}
+
+.modeChip[data-tone="safety"] .modeChipDot {
+  background: #ffb38f;
+}
+
+.lobbyWork {
+  grid-area: work;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: 0.45rem;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.orbStage {
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: 100%;
+}
+
+.orbStage canvas {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.lobbyOrb {
+  aspect-ratio: 1.9 / 1;
+  min-block-size: 13.5rem;
+  max-block-size: 23rem;
+}
+
+.lobbyStatus {
+  margin-top: -0.2rem;
+  color: #f4f7f2;
+  font-size: clamp(1.08rem, 1rem + 0.4vw, 1.32rem);
+  font-weight: 560;
+  letter-spacing: -0.012em;
+  line-height: 1.3;
+}
+
+.lobbyError {
+  max-inline-size: 48ch;
+  margin-top: 0.4rem;
+  padding: 0.85rem 1rem;
+  border-radius: 0.9rem;
+  background: rgba(242, 106, 61, 0.16);
+  color: #ffdacb;
+  font-size: 0.97rem;
+  line-height: 1.5;
+}
+
+.lobbyDetail {
+  grid-area: detail;
+  display: grid;
+  align-content: start;
+  gap: 0.95rem;
+  min-inline-size: 0;
+  padding: clamp(1.15rem, 2.2vw, 1.5rem);
+  border-radius: 1.3rem;
+  background: rgba(244, 247, 242, 0.055);
+}
+
+.detailTitle {
+  color: #f4f7f2;
+  font-size: 1.02rem;
+  font-weight: 630;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.lobbyList {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.lobbyList li {
+  color: var(--on-room-muted);
+  font-size: 0.96rem;
+  line-height: 1.52;
+  text-wrap: pretty;
+}
+
+.lobbyList strong {
+  color: #f4f7f2;
+  font-weight: 600;
+}
+
+.lobbyActions {
+  grid-area: actions;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.8rem;
+  margin-top: 0.2rem;
+}
+
+.startButton {
+  min-height: 3.15rem;
+  padding-inline: 1.55rem;
+  font-size: 1.04rem;
+}
+
+.textButtonDark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.6rem;
+  padding: 0.3rem 0.2rem;
+  border: 0;
+  background: transparent;
+  color: #f4f7f2;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 550;
+  text-decoration: underline;
+  text-underline-offset: 0.26em;
+  cursor: pointer;
+}
+
+/* ------------------------------------------------------------------ */
+/*  In-call room                                                     */
+/* ------------------------------------------------------------------ */
+
+.roomTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  inline-size: 100%;
+  padding-block: clamp(0.95rem, 2.2vw, 1.5rem);
+}
+
+.roomBrand {
+  color: #f4f7f2;
+  font-size: clamp(1.3rem, 1.1rem + 0.6vw, 1.6rem);
+  font-weight: 730;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.roomBrand span {
+  color: var(--accent);
+}
+
+.roomBrandLink {
+  border-radius: 4px;
+}
+
+.roomTopRight {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem 0.9rem;
+}
+
+.timer {
+  min-inline-size: 3.3em;
+  color: var(--on-room-muted);
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 550;
+  letter-spacing: 0.03em;
+  text-align: right;
+}
+
+.roomMain {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.6rem, 1.7vh, 1.1rem);
+  inline-size: 100%;
+  max-inline-size: 50rem;
+  margin-inline: auto;
+  padding: clamp(0.5rem, 2vh, 1.5rem) 1.25rem;
+  text-align: center;
+}
+
+.roomOrb {
+  flex: none;
+  inline-size: clamp(11rem, min(60vw, 33svh), 18.5rem);
+  aspect-ratio: 1 / 1;
+}
+
+.roomStatusWrap {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  max-inline-size: 38rem;
+}
+
+.roomStatus {
+  color: #f4f7f2;
+  font-size: clamp(1.55rem, 1.2rem + 1.35vw, 2.3rem);
+  font-weight: 630;
+  letter-spacing: -0.027em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.roomHint {
+  max-inline-size: 35rem;
+  color: var(--on-room-muted);
+  font-size: clamp(0.97rem, 0.93rem + 0.2vw, 1.08rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.turnSlot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 3rem;
+  margin-top: 0.1rem;
+}
+
+.turnButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.62rem 1.65rem;
+  border: 0;
+  border-radius: 999px;
+  background: #f4f7f2;
+  color: var(--room);
+  font-family: inherit;
+  font-size: 1.02rem;
+  font-weight: 630;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    transform 180ms ease;
+}
+
+.turnButton:hover:not(:disabled) {
+  background: #ffffff;
+}
+
+.turnButton:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.turnButton:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.turnButton:focus-visible {
+  outline-color: var(--room);
+  box-shadow: 0 0 0 5px #f4f7f2;
+}
+
+.roomNotice {
+  max-inline-size: 36rem;
+  color: var(--on-room-muted);
+  font-size: 0.93rem;
+  line-height: 1.45;
+}
+
+.roomNotice--error {
+  color: #ffc7b0;
+}
+
+.captions {
+  display: grid;
+  gap: 0.55rem;
+  inline-size: min(100%, 40rem);
+  margin-top: 0.3rem;
+  text-align: left;
+}
+
+.captionLine {
+  color: #eef3ec;
+  font-size: clamp(0.98rem, 0.95rem + 0.2vw, 1.08rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.captionWho {
+  display: inline-block;
+  margin-right: 0.5rem;
+  color: var(--on-room-muted);
+  font-size: 0.86em;
+  font-weight: 620;
+  letter-spacing: 0.01em;
+}
+
+.captionWho--ai {
+  color: var(--accent-soft);
+}
+
+.captionEmpty {
+  color: rgba(238, 243, 236, 0.55);
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+
+.roomFooter {
+  inline-size: 100%;
+}
+
+.roomControls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  max-inline-size: 92rem;
+  padding-block: clamp(0.9rem, 2.3vh, 1.55rem) clamp(1rem, 2.4vh, 1.75rem);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.95rem;
+  padding: 0.55rem 1.05rem;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(244, 247, 242, 0.085);
+  color: #eef3ec;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 550;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.control:hover {
+  background: rgba(244, 247, 242, 0.16);
+}
+
+.control:active {
+  transform: scale(0.97);
+}
+
+.control svg {
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.control--warn {
+  background: rgba(242, 106, 61, 0.2);
+  color: #ffd9c9;
+}
+
+.control--warn:hover {
+  background: rgba(242, 106, 61, 0.3);
+}
+
+.control--selected {
+  background: rgba(244, 247, 242, 0.18);
+  color: #ffffff;
+}
+
+.controlSupport {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px rgba(244, 247, 242, 0.27);
+}
+
+.controlSupport:hover {
+  background: rgba(244, 247, 242, 0.12);
+}
+
+.controlEnd {
+  padding-inline: 1.2rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 660;
+}
+
+.controlEnd:hover {
+  background: #ff7c50;
+}
+
+.controlsNote {
+  color: rgba(238, 243, 236, 0.52);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Ended summary                                                    */
+/* ------------------------------------------------------------------ */
+
+.endedMain {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  max-inline-size: 78rem;
+  padding-block: clamp(1.25rem, 4vw, 3rem) clamp(2rem, 5vw, 4rem);
+}
+
+.endedIntro {
+  display: grid;
+  justify-items: start;
+  gap: 1.05rem;
+  max-inline-size: 34rem;
+}
+
+.endedTitle {
+  color: #f4f7f2;
+  font-size: clamp(2.2rem, 1.5rem + 2.8vw, 4rem);
+  font-weight: 630;
+  letter-spacing: -0.032em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.endedLead {
+  color: var(--on-room-muted);
+  font-size: clamp(1.05rem, 0.98rem + 0.35vw, 1.22rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.endedMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.75rem;
+  color: rgba(238, 243, 236, 0.62);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.endedMeta span + span::before {
+  content: "·";
+  margin-right: 0.75rem;
+  color: rgba(238, 243, 236, 0.4);
+}
+
+.endedActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 0.7rem;
+  margin-top: 0.5rem;
+}
+
+.endedSupport {
+  display: grid;
+  gap: 0.65rem;
+  padding: clamp(1.35rem, 3vw, 2.1rem);
+  border-radius: 1.5rem;
+  background: var(--paper-card);
+  color: var(--ink);
+}
+
+.endedSupportTitle {
+  color: var(--ink);
+  font-size: clamp(1.4rem, 1.2rem + 0.7vw, 1.85rem);
+  font-weight: 630;
+  letter-spacing: -0.024em;
+  line-height: 1.15;
+}
+
+.endedSupportText {
+  margin-bottom: 0.45rem;
+  color: var(--ink-muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.endedSupport .crisisGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 1.75rem;
+}
+
+.endedSupport .crisisName {
+  margin-top: 0.2rem;
+}
+
+.endedSupport :focus-visible {
+  outline-color: var(--ink);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Crisis dialog                                                    */
+/* ------------------------------------------------------------------ */
+
+.crisisOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  padding: clamp(0.75rem, 3vw, 2rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: rgba(4, 13, 11, 0.74);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  animation: overlayIn 200ms ease both;
+}
+
+.crisisOverlay :focus-visible {
+  outline-color: var(--ink);
+}
+
+.crisisDialog {
+  inline-size: 100%;
+  max-inline-size: 46rem;
+  margin: auto;
+  padding: clamp(1.25rem, 3.2vw, 2.25rem);
+  border-radius: 1.5rem;
+  background: var(--paper-card);
+  color: var(--ink);
+  font-family: var(--font-room);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.55);
+  animation: dialogIn 260ms var(--ease-out) both;
+}
+
+@keyframes overlayIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.crisisDialogHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.7rem;
+}
+
+.crisisDialogKicker {
+  margin-bottom: 0.25rem;
+  color: var(--ink-muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+}
+
+.crisisDialogTitle {
+  color: var(--ink);
+  font-size: clamp(1.55rem, 1.3rem + 1.1vw, 2.2rem);
+  font-weight: 640;
+  letter-spacing: -0.027em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.crisisClose {
+  flex: none;
+  margin: -0.35rem -0.45rem 0 0;
+  color: var(--ink);
+}
+
+.crisisClose:hover {
+  background: rgba(15, 42, 37, 0.08);
+}
+
+.crisisDialogText {
+  max-inline-size: 62ch;
+  margin-bottom: 1.35rem;
+  color: var(--ink-soft);
+  font-size: 1.02rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.crisisDialog .crisisGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 1.75rem;
+}
+
+.crisisDialog .crisisEmergency {
+  margin-top: 1.4rem;
+  font-size: 1rem;
+}
+
+.crisisDialogActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+.crisisDialogActions .btnQuietLight {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+
+.crisisDialogActions .btnQuietLight:hover {
+  background: rgba(15, 42, 37, 0.06);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Responsive                                                       */
+/* ------------------------------------------------------------------ */
+
+@media (max-width: 900px) {
+  .endedMain {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+@media (max-width: 810px) {
+  .ts-spotlight {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "title"
+      "scope"
+      "work"
+      "actions"
+      "detail";
+    gap: 1.15rem;
+  }
+
+  .scope {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .scopeDetail {
+    max-inline-size: 46ch;
+  }
+
+  .lobbyOrb {
+    aspect-ratio: 1.6 / 1;
+    min-block-size: 10.5rem;
+    max-block-size: 17rem;
+  }
+
+  .sessionShell {
+    justify-content: flex-start;
+    padding-block: 1.5rem 2.25rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .control {
+    min-height: 2.8rem;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.9rem;
+  }
+
+  .controls {
+    gap: 0.45rem;
+  }
+
+  .crisisDialog .crisisGrid,
+  .endedSupport .crisisGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.35rem;
+  }
+
+  .crisisDialogActions {
+    justify-content: stretch;
+  }
+
+  .crisisDialogActions .btn {
+    flex: 1 1 10rem;
+  }
+
+  .endedActions .btn {
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 380px) {
+  .control {
+    padding-inline: 0.75rem;
+    font-size: 0.86rem;
+    gap: 0.35rem;
+  }
+
+  .control svg {
+    inline-size: 18px;
+    block-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crisisOverlay,
+  .crisisDialog {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .control,
+  .turnButton,
+  .modeChip {
+    border: 1px solid ButtonText;
+  }
+}
