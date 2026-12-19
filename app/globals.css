@@ -267,13 +267,25 @@ button {
 
 .wordmark {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
+  gap: 0.4em;
   color: var(--ink);
   font-size: clamp(1.45rem, 1.2rem + 0.7vw, 1.85rem);
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1;
   text-decoration: none;
+}
+
+.wordmarkMark {
+  flex: none;
+  inline-size: 1.16em;
+  block-size: 1.16em;
+  overflow: visible;
+}
+
+.wordmarkText {
+  display: inline-block;
 }
 
 .wordmarkDot {

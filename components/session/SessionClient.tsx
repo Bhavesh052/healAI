@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
+import BrandMark from "@/components/brand/BrandMark";
 import {
   CaptionsIcon,
   EndCallIcon,
@@ -184,6 +185,14 @@ export default function SessionClient() {
     return (
       <div className="sessionRoot">
         <main id="main" className="shell sessionShell">
+          <header className="lobbyTop">
+            <Link href="/" className="roomBrand roomBrandLink" aria-label="HealAI home">
+              <BrandMark className="roomBrandMark" />
+              <span>
+                HealAI<span className="roomBrandDot" aria-hidden="true">.</span>
+              </span>
+            </Link>
+          </header>
           <section className="ts-spotlight lobby" aria-labelledby="lobby-title">
             <h1 id="lobby-title" className="title">
               What’s on your mind?
@@ -273,7 +282,10 @@ export default function SessionClient() {
       <div className="sessionRoot endedRoot">
         <header className="roomTop shell">
           <Link href="/" className="roomBrand roomBrandLink" aria-label="HealAI home">
-            HealAI<span>.</span>
+            <BrandMark className="roomBrandMark" />
+            <span>
+              HealAI<span className="roomBrandDot" aria-hidden="true">.</span>
+            </span>
           </Link>
           <span className="modeChip" data-tone="idle">
             <span className="modeChipDot" aria-hidden="true" />
@@ -397,7 +409,10 @@ export default function SessionClient() {
     <div className="sessionRoot roomRoot">
       <header className="roomTop shell">
         <span className="roomBrand">
-          HealAI<span>.</span>
+          <BrandMark className="roomBrandMark" />
+          <span>
+            HealAI<span className="roomBrandDot" aria-hidden="true">.</span>
+          </span>
         </span>
         <div className="roomTopRight">
           <span

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BrandMark from "@/components/brand/BrandMark";
 
 const FOOTER_LINKS = [
   { href: "#how", label: "How it works" },
@@ -13,7 +14,10 @@ export default function SiteFooter() {
     <footer className="siteFooter">
       <div className="shell footerTop">
         <Link href="/" className="wordmark wordmark--footer" aria-label="HealAI home">
-          HealAI<span className="wordmarkDot" aria-hidden="true">.</span>
+          <BrandMark className="wordmarkMark" />
+          <span className="wordmarkText">
+            HealAI<span className="wordmarkDot" aria-hidden="true">.</span>
+          </span>
         </Link>
         <nav className="footerNav" aria-label="Footer">
           {FOOTER_LINKS.map((link) =>
